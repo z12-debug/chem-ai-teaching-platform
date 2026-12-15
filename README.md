@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| ![双轨评测与护栏](截图/01_评测与护栏.png) | ![审批单](截图/02_审批单.png) |
-| ![护栏统计](截图/03_护栏统计.png) | ![真实模型对话](截图/04_真实模型对话.png) |
-| ![真实题目作答页](截图/05_真实题目作答页.png) | ![学生主页：学情与方案](截图/06_学生主页_学情与方案.png) |
+| ![双轨评测与护栏](screenshots/01_eval_guardrail.png) | ![审批单](screenshots/02_approval.png) |
+| ![护栏统计](screenshots/03_guardrail_stats.png) | ![真实模型对话](screenshots/04_real_llm_chat.png) |
+| ![真实题目作答页](screenshots/05_real_question.png) | ![学生主页：学情与方案](screenshots/06_student_home.png) |
 
-![家长学情三卡](截图/07_家长学情三卡.png)
+![家长学情三卡](screenshots/07_parent_cards.png)
 
 ## 一、怎么跑
 
@@ -221,5 +221,5 @@ F4_交付/
 │  ├─ test_extra.py     # 纯函数补强用例（OCR/CAT/组卷/BKT）
 │  ├─ test_sse.py       # 流式 SSE 用例
 │  └─ eval.py           # 自启临时服务 + 双轨评测门禁
-└─ 截图/
+└─ screenshots/
 ```
