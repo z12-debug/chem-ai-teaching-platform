@@ -1,0 +1,13 @@
+# 真实密钥与本地配置：绝不提交
+.env
+.env.*
+!.env.example
+
+# 运行产物
+data/
+_srv.log
+_access.log
+__pycache__/
+*.pyc
+tests/eval_result.json
+tests/result*.json

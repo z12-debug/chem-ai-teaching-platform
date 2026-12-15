@@ -1,0 +1,12 @@
+# 真实密钥不进镜像；容器内改用 compose 的 env_file 注入
+.env
+.env.*
+!.env.example
+data/
+截图/
+**/__pycache__/
+*.pyc
+_srv.log
+_access.log
+tests/eval_result.json
+tests/result*.json

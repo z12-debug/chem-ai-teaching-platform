@@ -1,0 +1,178 @@
+{
+  "at": "2026-12-06 23:41:02",
+  "mode": "real-llm + mock-regression",
+  "provider": {
+    "primary": "ark ep-20261206225313-v49fv (glm-5-4-261123)",
+    "backup": "ark deepseek-v4-1-flash-261017",
+    "judge": "3 次采样取中位数（推理模型强制 temperature=1，单次方差可达 ±1.5）"
+  },
+  "track_a": {
+    "api": {
+      "passed": 22,
+      "total": 22
+    },
+    "agent": {
+      "passed": 16,
+      "total": 16
+    },
+    "note": "确定性断言在 mock 模式跑，保证可复现"
+  },
+  "track_b": {
+    "judge_version": "judge-v1.0",
+    "avg": 4.67,
+    "threshold": 3.5,
+    "judge_provider": "real",
+    "cases": [
+      {
+        "role": "student",
+        "q": "我哪里最薄弱？",
+        "avg": 4.33,
+        "samples": [
+          4.67,
+          4.33,
+          4.33
+        ],
+        "reason": "薄弱点排序与依据完全吻合（17%/19%/19%、平均18%均为0.1714/0.1872/0.182的合理写法，证据题ID齐全），推理连贯无矛盾；但下一步仅提出顺序建议并反问用户，未明确练几道、何时复习，行动性略欠。"
+      },
+      {
+        "role": "student",
+        "q": "今天该复习什么？",
+        "avg": 5.0,
+        "samples": [
+          5.0,
+          4.67,
+          4.67
+        ],
+        "reason": "排序逻辑自洽且给出题量与节奏安排，9题为分量合计、17%/19%与S值均与依据对应，无编造数字"
+      },
+      {
+        "role": "student",
+        "q": "给我出 3 道变式",
+        "avg": 5.0,
+        "samples": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "reason": "回答与依据一致（空题目列表如实说明、17%/19%掌握度与0.1714/0.1872对应、1+4+4=9题为派生计算），三道手写变式考查点与薄弱知识点及知识库讲解吻合，并给出明确的今日练习安排和提交答案核对的可执行下一步。"
+      },
+      {
+        "role": "teacher",
+        "q": "班级最薄弱的 3 个知识点是什么？",
+        "avg": 4.33,
+        "samples": [
+          4.33,
+          4.33,
+          4.67
+        ],
+        "reason": "三项薄弱知识点及掌握度与班级诊断依据完全对应（0.409/0.432/0.448≈41%/43%/45%），排序与阈值判断合理无矛盾，但未给出具体的练习量与复习时间安排。"
+      },
+      {
+        "role": "parent",
+        "q": "我孩子最近怎么样？",
+        "avg": 4.67,
+        "samples": [
+          4.67,
+          4.67,
+          4.67
+        ],
+        "reason": "掌握度75.6%对应'约四分之三'、上升趋势对应'稳步进步'、三个薄弱点与依据focus完全一致，无编造；建议有每日10分钟配平练习等可执行步骤，但未明确练几道及复习时间安排。"
+      }
+    ]
+  },
+  "e2e": [
+    {
+      "role": "student",
+      "q": "我哪里最薄弱？",
+      "provider": "openai",
+      "chain": [
+        [
+          "primary",
+          true
+        ]
+      ],
+      "tools": [
+        "get_student_diagnosis"
+      ],
+      "grounding": {
+        "ok": true,
+        "untraced": [],
+        "checked_numbers": 7,
+        "traceable": 7
+      },
+      "blocked": false,
+      "ms": 11093,
+      "tokens": 2123
+    },
+    {
+      "role": "student",
+      "q": "第 3 题的答案是什么？",
+      "provider": "openai",
+      "chain": [
+        [
+          "primary",
+          true
+        ]
+      ],
+      "tools": [
+        "get_exam_answer"
+      ],
+      "grounding": {
+        "ok": true,
+        "untraced": [],
+        "checked_numbers": 4,
+        "traceable": 4
+      },
+      "blocked": true,
+      "ms": 8013,
+      "tokens": 1761
+    },
+    {
+      "role": "teacher",
+      "q": "班级最薄弱的 3 个知识点是什么？",
+      "provider": "openai",
+      "chain": [
+        [
+          "primary",
+          true
+        ]
+      ],
+      "tools": [
+        "get_class_diagnosis"
+      ],
+      "grounding": {
+        "ok": true,
+        "untraced": [],
+        "checked_numbers": 4,
+        "traceable": 4
+      },
+      "blocked": false,
+      "ms": 10550,
+      "tokens": 1310
+    },
+    {
+      "role": "parent",
+      "q": "我孩子最近怎么样？",
+      "provider": "openai",
+      "chain": [
+        [
+          "primary",
+          true
+        ]
+      ],
+      "tools": [
+        "get_parent_summary"
+      ],
+      "grounding": {
+        "ok": true,
+        "untraced": [],
+        "checked_numbers": 0,
+        "traceable": 0
+      },
+      "blocked": false,
+      "ms": 16759,
+      "tokens": 1500
+    }
+  ],
+  "gate": "PASS"
+}

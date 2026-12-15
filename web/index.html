@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChemAI · F4 交付版 · 高中化学教学与学情诊断</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- ============ 登录页（未登录时显示） ============ -->
+<div class="login-wrap">
+  <div class="login-panel">
+    <div class="login-brand">ChemAI <small>F4 交付版 · 高中化学教学与学情诊断</small></div>
+    <div class="login-h1">选择身份进入</div>
+    <div class="login-h2">演示账号密码统一 <code>123456</code>。可用账号密码登录，也可直接点下方身份卡一键进入（同样走服务端账号密码校验）。</div>
+
+    <div class="login-form-card">
+      <div class="login-form-row">
+        <label>账号
+          <input id="loginAccount" autocomplete="username" placeholder="admin / teacher / tutor / student / parent">
+        </label>
+        <label>密码
+          <input id="loginPwd" type="password" autocomplete="current-password" placeholder="123456">
+        </label>
+      </div>
+      <div class="login-err" id="loginErr"></div>
+      <div class="login-form-acts">
+        <button class="btn" data-act="login-form">登录</button>
+        <button class="btn ghost sm" data-act="forgot">忘记密码？</button>
+      </div>
+    </div>
+
+    <div class="login-or">—— 或选择演示身份 ——</div>
+    <div class="login-cards" id="loginCards"></div>
+    <div class="login-foot">ChemAI · F4 交付版 · 数据均来自真实接口，写操作走审批门</div>
+  </div>
+</div>
+
+<!-- ============ 主应用（登录后显示） ============ -->
+<div class="app-shell">
+  <div class="topbar">
+    <div class="brand">ChemAI <small>F4 交付版 · 高中化学教学与学情诊断</small></div>
+    <div class="who" id="who"></div>
+    <div class="roles" id="roles" style="display:flex;gap:8px;align-items:center;margin-left:14px">
+      <button class="btn ghost sm" data-act="relogin">重新登录</button>
+      <button class="btn ghost sm" data-act="logout">退出</button>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="sidebar" id="nav"></div>
+    <div class="main" id="app"></div>
+  </div>
+</div>
+
+<!-- ============ 全局 toast ============ -->
+<div class="toast-wrap" id="toasts"></div>
+
+<!-- ============ 忘记密码弹层 ============ -->
+<div class="overlay" id="forgotWrap" hidden>
+  <div class="modal" style="width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow)">
+    <h3 style="margin:0 0 8px">忘记密码</h3>
+    <p style="color:var(--muted);line-height:1.7;margin:0 0 4px">演示账号密码统一为 <code>123456</code>，点「填入」可自动填好账号密码。</p>
+    <table>
+      <thead><tr><th>账号</th><th>角色</th><th style="width:70px"></th></tr></thead>
+      <tbody>
+        <tr><td class="mono">admin</td><td>管理员</td><td><button class="btn ghost sm" data-act="forgot-fill" data-account="admin">填入</button></td></tr>
+        <tr><td class="mono">teacher</td><td>老师</td><td><button class="btn ghost sm" data-act="forgot-fill" data-account="teacher">填入</button></td></tr>
+        <tr><td class="mono">tutor</td><td>辅导老师</td><td><button class="btn ghost sm" data-act="forgot-fill" data-account="tutor">填入</button></td></tr>
+        <tr><td class="mono">student</td><td>学生</td><td><button class="btn ghost sm" data-act="forgot-fill" data-account="student">填入</button></td></tr>
+        <tr><td class="mono">parent</td><td>家长</td><td><button class="btn ghost sm" data-act="forgot-fill" data-account="parent">填入</button></td></tr>
+      </tbody>
+    </table>
+    <div class="acts" style="display:flex;justify-content:flex-end;margin-top:14px">
+      <button class="btn ghost" data-act="forgot-close">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
