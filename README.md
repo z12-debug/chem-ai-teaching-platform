@@ -219,3 +219,18 @@ F4_交付/
 │  └─ eval.py           # 自启临时服务 + 双轨评测门禁
 └─ screenshots/
 ```
+
+
+---
+
+## 架构升级版（FastAPI + SQLAlchemy ORM）
+
+架构升级版_F5 目录是在本交付版之上完成的框架层升级，业务处理能力保持一致：
+
+- 框架：Python 标准库 HTTP 服务 → FastAPI + uvicorn
+- 数据：原生 SQLite SQL → SQLAlchemy ORM（保留原 SQL 语义）
+- 校验：Pydantic 参数校验与统一错误响应契约
+- 复用：直接调用本目录 core 下的业务 handler，只替换框架层
+- 验证：原 196 条确定性用例指向升级版全部通过，业务零回归
+
+不配置任何环境变量时以 mock 模式离线运行；接入真实模型请复制 env 样例为 .env 并填入自己的密钥（.env 已被 .gitignore 排除）。
