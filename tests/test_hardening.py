@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""F4 加固回归：token 密钥、审批单持久化、严格模式、429 退避、工具数口径。
+"""加固回归：token 密钥、审批单持久化、严格模式、429 退避、工具数口径。
 
 自启独立临时服务（CHEMAI_TEST_PORT，默认 8103）+ 临时 DB，不污染 8100 数据。
 用法：python tests/test_hardening.py
@@ -137,7 +137,7 @@ def retry_probe(fake_port):
 
 
 def main():
-    print('== ChemAI F4 加固回归 ==')
+    print('== ChemAI 加固回归 ==')
     # H1 token 密钥
     s1, s2 = secret_probe(), secret_probe()
     sf1, sf2 = secret_probe(True), secret_probe(True)

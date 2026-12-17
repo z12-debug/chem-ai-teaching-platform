@@ -1,23 +1,23 @@
-# ChemAI 架构升级版（F5）
+# ChemAI 架构升级版
 
-在 F4 交付版基础上做的**技术架构升级**：只替换框架适配层，业务逻辑完整复用已验证的 core 模块。
+在交付版基础上做的**技术架构升级**：只替换框架适配层，业务逻辑完整复用已验证的 core 模块。
 
 ## 升级了什么
 
-| 层次 | F4 交付版 | F5 架构升级版 |
+| 层次 | 交付版 | 架构升级版 |
 |---|---|---|
 | HTTP/路由 | 标准库 `http.server` + 自研 `@route` 正则路由 | **FastAPI**，依赖注入、Pydantic 请求模型、自动 OpenAPI 文档（`/docs`） |
 | 数据建模 | 裸 `sqlite3` + 手写 DDL | **SQLAlchemy**：`create_engine` 统一管理连接与引擎级 PRAGMA（WAL/busy_timeout），`DeclarativeBase` 声明 ORM 模型（`core/orm.py`） |
-| 事务/权限 | handler 内手写 try/finally + 出口裁剪 | 中间件统一做请求级事务收尾（`db.finish`）、安全响应头；确认门/工具权限/出口裁剪复用 F4 逻辑 |
+| 事务/权限 | handler 内手写 try/finally + 出口裁剪 | 中间件统一做请求级事务收尾（`db.finish`）、安全响应头；确认门/工具权限/出口裁剪复用交付版逻辑 |
 | 业务层 | core 模块（196 条用例验证） | **原样复用**，零改动 |
 
 ## 目录说明
 
 - `main.py` — FastAPI 应用、请求适配、泛型路由分派、SSE 流式、启动自检
 - `core/orm.py` — SQLAlchemy ORM 建模层（知识点/掌握度/长期记忆等模型）
-- `core/` — 从 F4 复制的业务模块（agent / memory / guard / judge / ocr / algo / plan / service 等）
-- `web/` — 前端页面（与 F4 一致）
-- 业务 handler 与鉴权辅助函数从 F4 交付版的 `server.py` 导入复用（`main.py` 里 `import server as legacy`）
+- `core/` — 从交付版复制的业务模块（agent / memory / guard / judge / ocr / algo / plan / service 等）
+- `web/` — 前端页面（与交付版一致）
+- 业务 handler 与鉴权辅助函数从交付版的 `server.py` 导入复用（`main.py` 里 `import server as legacy`）
 
 ## 启动
 
@@ -49,4 +49,4 @@ test_sse       10/10
 ## 说明
 
 - 判官轨（LLM 评分）需要配置模型 Key 才能给出真实分数；未配置时走 mock 固定量规，分数不代表系统真实质量。
-- 本目录是架构升级验证版，F4 交付版保持原样未改动。
+- 本目录是架构升级验证版，交付版保持原样未改动。

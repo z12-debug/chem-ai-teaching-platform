@@ -1,4 +1,4 @@
-# ChemAI F4 —— 零第三方依赖，基础镜像即可运行
+# ChemAI —— 零第三方依赖，基础镜像即可运行
 FROM python:3.12-slim
 
 WORKDIR /app

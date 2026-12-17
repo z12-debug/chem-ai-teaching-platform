@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """SQLAlchemy  ORM 数据层（架构升级版）。
 
-升级点（相对 F4 纯 sqlite3）：
+升级点（相对纯 sqlite3）：
 1. 用 SQLAlchemy ``create_engine`` 统一管理连接/连接池与引擎级 PRAGMA（WAL / busy_timeout）；
 2. 用 SQLAlchemy Core 的 ``DeclarativeBase`` 声明 ORM 模型，表结构/列类型/约束单一来源；
 3. 用 SQLite Dialect 的原生 DBAPI 连接承载既有 core 模块的 ``conn.execute(sql, params)

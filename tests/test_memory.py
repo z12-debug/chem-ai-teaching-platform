@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""F4 长期记忆（跨会话）用例：保存 / 读取 / 隔离 / 遗忘 / 不污染溯源 / 不破坏会话内记忆。
+"""长期记忆（跨会话）用例：保存 / 读取 / 隔离 / 遗忘 / 不污染溯源 / 不破坏会话内记忆。
 
 运行：先 python server.py，再 python tests/test_memory.py
 说明：用例自己清理写入的记忆，跑完不留脏数据。
@@ -34,7 +34,7 @@ def case(cid, desc, ok, detail=''):
 
 
 def main():
-    print('== ChemAI F4 长期记忆用例 ==\n')
+    print('== ChemAI 长期记忆用例 ==\n')
     tok = {}
     for role in ['teacher', 'tutor', 'student']:
         st, b = call('/api/auth/login', 'POST', {'account': role, 'password': '123456'})

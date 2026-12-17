@@ -906,7 +906,7 @@ VIEWS.parent.cards = async function () {
   </div>`;
 };
 
-/* ---------------- F3：AI 助教（单 Agent + 工具白名单） ---------------- */
+/* ---------------- AI 助教（单 Agent + 工具白名单） ---------------- */
 VIEWS.teacher.agent = VIEWS.student.agent = VIEWS.tutor.agent = VIEWS.parent.agent = function () {
   const role = S.role;
   const tips = {
@@ -1238,7 +1238,7 @@ async function memClear() {
   memShow();
 }
 
-/* ---------------- F3：结构化诊断 + Schema 校验 ---------------- */
+/* ---------------- 结构化诊断 + Schema 校验 ---------------- */
 VIEWS.teacher.struct = async function () {
   const r = await api('/api/diagnosis/structured/S-007');
   if (!r.ok) return el('app').innerHTML = err(r);
@@ -1257,7 +1257,7 @@ VIEWS.teacher.struct = async function () {
   </div>`;
 };
 
-/* ---------------- F4：评测与护栏 ---------------- */
+/* ---------------- 评测与护栏 ---------------- */
 VIEWS.teacher.ops = async function () {
   const [ev, gs, tl] = await Promise.all([
     api('/api/eval/latest'), api('/api/guard/stats'), api('/api/observability/tools')
@@ -1266,7 +1266,7 @@ VIEWS.teacher.ops = async function () {
   const g = gs.ok ? gs.data : null;
   const logs = tl.ok ? tl.data : { items: [], total: 0, failed: 0 };
   el('app').innerHTML = `
-  <div class="note">这一页是 F4 的交付证据：<b>双轨评测</b>（确定性断言 + LLM 判官）、<b>GuardState 护栏</b>、<b>工具调用日志</b>。</div>
+  <div class="note">这一页是交付证据：<b>双轨评测</b>（确定性断言 + LLM 判官）、<b>GuardState 护栏</b>、<b>工具调用日志</b>。</div>
 
   <div class="card">
     <h3>双轨评测</h3>

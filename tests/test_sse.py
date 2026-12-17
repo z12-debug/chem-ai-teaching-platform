@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""F4 流式 SSE 回复用例：事件序列 / delta 拼接 / 与非流式一致 / 错误场景。
+"""流式 SSE 回复用例：事件序列 / delta 拼接 / 与非流式一致 / 错误场景。
 
 运行：先 python server.py，再 python tests/test_sse.py
 说明：走 /api/agent/chat 的 stream=1 分支；mock 模型下 delta 由整段回复按块切分模拟。
@@ -82,7 +82,7 @@ def by_event(events, name):
 
 
 def main():
-    print('== ChemAI F4 流式 SSE 用例 ==\n')
+    print('== ChemAI 流式 SSE 用例 ==\n')
     st, b = call('/api/auth/login', 'POST', {'account': 'teacher', 'password': '123456'})
     tok = b.get('token')
     if not tok:

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""F4 双轨评测 + CI 门禁。
+"""双轨评测 + CI 门禁。
 
 轨 A：确定性断言（权限 / 结构 / 数值）—— 跑 test_api.py 与 test_agent.py
 轨 B：LLM 判官（语义质量）—— 对 5 条代表性回答打分
@@ -88,7 +88,7 @@ JUDGE_CASES = [
 
 def main():
     t0 = time.time()
-    print('== ChemAI F4 双轨评测 ==\n[轨 A] 确定性断言')
+    print('== ChemAI 双轨评测 ==\n[轨 A] 确定性断言')
     ensure_server()
 
     st, adm = call('/api/auth/login', 'POST', {'role': 'admin'})

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""ChemAI F4 交付版 —— 标准库 HTTP 服务（零依赖，python server.py 即可跑）。
+"""ChemAI 交付版 —— 标准库 HTTP 服务（零依赖，python server.py 即可跑）。
 
 设计说明：
-- 接口契约与 FastAPI 版一致，F4 迁移只换框架适配层，不动业务代码；
+- 接口契约与 FastAPI 版一致，架构迁移只换框架适配层，不动业务代码；
 - 鉴权用 HMAC 签名 token（演示用），每次请求都做角色解析；
 - 所有接口统一走「工具级权限 → 数据范围 → 确认门」三道检查。
 """
@@ -877,7 +877,7 @@ atexit.register(_flush_access)
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'    # 复用连接：一个页面十几个请求不再各开一条 TCP
-    server_version = 'ChemAI-F4/1.0'
+    server_version = 'ChemAI/1.0'
     sys_version = ''                 # 不暴露 Python 解释器版本
 
     def log_message(self, fmt, *args):
@@ -1110,7 +1110,7 @@ def main():
     port = int(os.environ.get('CHEMAI_PORT', '8100'))
     host = os.environ.get('CHEMAI_HOST', '127.0.0.1')  # 容器内设 0.0.0.0 才能被宿主机访问
     srv = _Server((host, port), Handler)
-    print('ChemAI F4 已启动： http://%s:%d' % (host, port))
+    print('ChemAI 已启动： http://%s:%d' % (host, port))
     print('停止：Ctrl+C')
     try:
         srv.serve_forever()

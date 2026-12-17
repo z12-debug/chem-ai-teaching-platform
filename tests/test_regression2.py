@@ -80,7 +80,7 @@ def start(db_path):
 
 
 def main():
-    print('== ChemAI F4 第二轮修复回归 ==')
+    print('== ChemAI 第二轮修复回归 ==')
     db_path = os.path.join(tempfile.mkdtemp(prefix='chemai-r2-'), 'test.db')
     proc = start(db_path)
     try:

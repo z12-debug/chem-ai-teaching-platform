@@ -1,5 +1,5 @@
 /* ============================================================
-   ChemAI F4 · 视觉主题
+   ChemAI · 视觉主题
    参照 CodeMind 深色紫主题：深紫近黑背景 + 紫色径向光晕 + 细网格，
    主色紫 #A855F7 / 辅助粉 #EC4899，粉紫渐变胶囊按钮，半透明玻璃卡片。
    只改样式，不碰 DOM 与交互逻辑（全部 class 与变量保持原样）。
@@ -178,7 +178,7 @@ button.kpi-link{font-family:inherit;text-align:left;cursor:pointer;color:inherit
 .examfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .examfoot .hint{font-size:12.5px;color:var(--muted)}
 
-/* ---------- AI 助教（F3） ---------- */
+/* ---------- AI 助教 ---------- */
 .chat{min-height:240px;max-height:560px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(0,0,0,.20)}
 .msg{margin-bottom:12px;max-width:88%;animation:msgIn .22s ease}
 @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}

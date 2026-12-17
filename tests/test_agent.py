@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""F3 智能体用例：Agent 循环 / 工具白名单 / 记忆 / Schema 校验。
+"""智能体用例：Agent 循环 / 工具白名单 / 记忆 / Schema 校验。
 
 运行：先 python server.py，再 python tests/test_agent.py
 """
@@ -33,7 +33,7 @@ def case(cid, desc, ok, detail=''):
 
 
 def main():
-    print('== ChemAI F3 智能体用例 ==\n')
+    print('== ChemAI 智能体用例 ==\n')
     tok = {}
     for role in ['teacher', 'tutor', 'student', 'parent']:
         # 账号密码登录（role 直登默认关闭，仅 eval.py 会自动注入开关）

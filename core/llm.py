@@ -4,7 +4,7 @@
 设计要点：
 - 上层（agent.py）只依赖 chat() 的返回结构，不关心背后是哪家模型；
 - mock 模式不是"假回复"，而是按意图决定调哪个工具，让 Agent 循环真实跑起来；
-- 真实模式失败自动降级到 mock，并把降级原因写进返回体（F4 的兜底雏形）。
+- 真实模式失败自动降级到 mock，并把降级原因写进返回体（兜底雏形）。
 """
 import json, os, time
 from urllib import request, error

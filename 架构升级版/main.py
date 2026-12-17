@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""ChemAI 架构升级版（F5）——FastAPI + SQLAlchemy ORM。
+"""ChemAI 架构升级版——FastAPI + SQLAlchemy ORM。
 
-架构分层（相对 F4 纯标准库版的升级）：
+架构分层（相对纯标准库版的升级）：
 - HTTP/路由层：FastAPI（依赖注入、Pydantic 请求模型、自动生成 OpenAPI 文档）；
 - 数据建模层：core/orm.py 用 SQLAlchemy DeclarativeBase 声明 ORM 模型，
   create_engine 统一管理连接与引擎级 PRAGMA；
-- 业务层：完整复用 F4 已通过 196 条用例的 core 模块与路由 handler，
-  只换框架适配层，不动业务逻辑（F4 设计注释本就预留该迁移路径）；
+- 业务层：完整复用已通过 196 条用例的 core 模块与路由 handler，
+  只换框架适配层，不动业务逻辑（设计注释本就预留该迁移路径）；
 - 事务/权限：中间件统一做鉴权、工具级权限、确认门、请求级事务收尾。
 
 启动：uvicorn main:app --host 0.0.0.0 --port 8100
@@ -20,15 +20,15 @@ import time
 import uuid
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-F4 = os.path.join(os.path.dirname(BASE), 'F4_交付')
-# 复用 F4 的业务 handler 与 core（已验证）；本目录 core/orm.py 提供 ORM 建模层。
-for p in (F4, BASE):
+LEGACY = os.path.dirname(BASE)
+# 复用交付版的业务 handler 与 core（已验证）；本目录 core/orm.py 提供 ORM 建模层。
+for p in (LEGACY, BASE):
     if p not in sys.path:
         sys.path.insert(0, p)
 
 # .env 必须在 import server 之前加载（core.llm 导入即读环境变量）
 from server import _load_dotenv  # noqa: E402
-_load_dotenv(os.path.join(F4, '.env'))
+_load_dotenv(os.path.join(LEGACY, '.env'))
 
 from fastapi import FastAPI, Request, Response  # noqa: E402
 from fastapi.responses import JSONResponse, StreamingResponse, FileResponse  # noqa: E402
@@ -44,7 +44,7 @@ app = FastAPI(title='ChemAI · 架构升级版 API', version='5.0.0',
 
 # ---------------- 请求适配对象 ----------------
 class LegacyRequest:
-    """把 Starlette Request 适配成 F4 handler 期望的最小接口。
+    """把 Starlette Request 适配成交付版 handler 期望的最小接口。
 
     只暴露 handler 实际用到的属性：headers / path / client_address / _uid /
     _sse_begin / _sse_event，避免把 FastAPI 对象直接塞给旧代码产生耦合。
@@ -66,7 +66,7 @@ class LegacyRequest:
 
 
 def _to_denied_response(exc, path=''):
-    """对齐 F4 错误契约：{'error': {code,message,rule}, status, path}。"""
+    """对齐交付版错误契约：{'error': {code,message,rule}, status, path}。"""
     code = getattr(exc, 'status', 400) or 400
     payload = dict(exc.payload()) if hasattr(exc, 'payload') else {
         'error': {'code': getattr(exc, 'code', 'E_ERROR'),
@@ -84,7 +84,7 @@ class LifecycleMiddleware(BaseHTTPMiddleware):
         try:
             response = await call_next(request)
         finally:
-            # 请求级连接收尾：无论成功/拒绝/异常都提交或回滚并释放（对齐 F4 _handle）。
+            # 请求级连接收尾：无论成功/拒绝/异常都提交或回滚并释放（对齐交付版 _handle）。
             db.finish()
         response.headers['X-Request-Id'] = rid
         response.headers['X-Content-Type-Options'] = 'nosniff'
@@ -108,7 +108,7 @@ def on_startup():
     legacy.load_revoked(conn)
     db.finish()
     print('[orm] SQLAlchemy 建模表：', ', '.join(orm_layer.orm_tables()))
-    print('[routes] FastAPI 复用 F4 handler：%d 条' % len(legacy.ROUTES))
+    print('[routes] FastAPI 复用交付版 handler：%d 条' % len(legacy.ROUTES))
 
 
 def seed_all_guard(conn):
@@ -138,7 +138,7 @@ async def favicon():
     return Response(status_code=204)
 
 
-# ---------------- 泛型分派：把 F4 的 51 条路由接到 FastAPI ----------------
+# ---------------- 泛型分派：把交付版的 51 条路由接到 FastAPI ----------------
 async def dispatch_legacy(request: Request, method: str):
     path = request.url.path
     tok = (request.headers.get('Authorization') or '').replace('Bearer ', '').strip()
@@ -198,7 +198,7 @@ async def dispatch_legacy(request: Request, method: str):
             h = LegacyRequest(request, uid=uid)
             # 直接调用原 handler 函数：(h, method, query, body, role)
             # 第2个参数是正则匹配对象 m（handler 里用 m.group() 取路径参数），
-            # 与 F4 _dispatch 的调用签名保持一致。
+            # 与交付版 _dispatch 的调用签名保持一致。
             result = r['fn'](h, m, query, body, role)
 
             # SSE：chat handler 通过 h._sse 收集事件，转成 StreamingResponse
@@ -217,7 +217,7 @@ async def dispatch_legacy(request: Request, method: str):
             if result is None:
                 return Response(status_code=204)
             # 统一出口裁剪（幂等）：各 handler/service 已按角色裁剪，这里再兜一层，
-            # 保证新增接口不会因漏裁剪而越权（与 F4 出口一致）。
+            # 保证新增接口不会因漏裁剪而越权（与交付版出口一致）。
             if isinstance(result, dict):
                 result = perms.view(role, r['tool'], result)
                 result.setdefault('_meta', {})
