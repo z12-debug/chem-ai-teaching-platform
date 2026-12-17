@@ -225,7 +225,7 @@ F4_交付/
 
 ## 架构升级版（FastAPI + SQLAlchemy ORM）
 
-架构升级版_F5 目录是在本交付版之上完成的框架层升级，业务处理能力保持一致：
+架构升级版 目录是在本交付版之上完成的框架层升级，业务处理能力保持一致：
 
 - 框架：Python 标准库 HTTP 服务 → FastAPI + uvicorn
 - 数据：原生 SQLite SQL → SQLAlchemy ORM（保留原 SQL 语义）
